@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: darkblue;
+            text-align: center;
+        }
+
+        /* 4. Class Selector */
+        .course-box {
+            background-color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            font-family: Georgia, serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: darkgreen;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: blue;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            text-decoration: underline;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 8px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightyellow;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: blue;
+        }
+
+        li:nth-child(2) {
+            color: green;
+        }
+
+        a:hover {
+            color: red;
+        }
+
+        /* 12. Pseudo-elements */
+
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+        }
+
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        .course-box::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        .course-box::after {
+            content: " ✓";
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main-heading">Course Information</h1>
+
+    <div class="course-box">
+
+        <h2>HTML Course</h2>
+
+        <p class="description">
+            HTML is used to create the structure of webpages.
+            It is the foundation of web development.
+        </p>
+
+        <p>Duration: 2 Weeks</p>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>CSS Course</h2>
+
+        <p class="description">
+            CSS is used to style webpages.
+            It adds colors, layouts and designs.
+        </p>
+
+        <p>Duration: 3 Weeks</p>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>JavaScript Course</h2>
+
+        <p class="description">
+            JavaScript makes webpages interactive.
+            It is used for dynamic web applications.
+        </p>
+
+        <p>Duration: 4 Weeks</p>
+
+    </div>
+
+    <h2>Course List</h2>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+    </ul>
+
+    <h2>Student Registration</h2>
+
+    <form>
+
+        <label>Student Name:</label><br><br>
+        <input type="text" placeholder="Enter your name">
+        <br><br>
+
+        <label>Email:</label><br><br>
+        <input type="email" placeholder="Enter your email">
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <h2>Useful Links</h2>
+
+    <a href="https://www.w3schools.com">
+        Learn Web Development
+    </a>
+
+</body>
+</html>
