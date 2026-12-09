@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRGEC | Student Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f7fc;
+    color: #17213b;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button { cursor: pointer; }
+
+/* NAVBAR */
+
+.topbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101b3b;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Manrope, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand span { color: #70d9f4; }
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#5bd4f4,#5274ee);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    border: 1px solid #ffffff38;
+    background: transparent;
+    color: white;
+    padding: 10px 19px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #ffffff18;
+    border-color: #70d9f4;
+}
+
+/* PAGE */
+
+.page {
+    display: none;
+    min-height: calc(100vh - 76px);
+}
+
+.page.active {
+    display: flex;
+}
+
+/* REGISTER AND LOGIN */
+
+.auth-page {
+    align-items: center;
+    justify-content: center;
+    padding: 50px 7%;
+    gap: 7%;
+    background:
+        radial-gradient(circle at 15% 20%,#e2edff,transparent 32%),
+        radial-gradient(circle at 90% 85%,#d9f7ff,transparent 28%),
+        #f6f8fd;
+}
+
+.intro {
+    max-width: 510px;
+    flex: 1;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #e7f2ff;
+    color: #315fbd;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 23px;
+}
+
+.intro h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(37px,4.3vw,58px);
+    line-height: 1.2;
+    color: #142344;
+    margin-bottom: 20px;
+}
+
+.intro h1 span {
+    background: linear-gradient(100deg,#4169e1,#27b9d9);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.intro p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #65738e;
+}
+
+.feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #e5efff;
+    color: #4169e1;
+    display: grid;
+    place-items: center;
+}
+
+.auth-card {
+    width: min(440px,100%);
+    background: white;
+    padding: 38px;
+    border: 1px solid #e8edf6;
+    border-radius: 23px;
+    box-shadow: 0 18px 55px rgba(31,55,105,.13);
+    animation: rise .5s ease;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-kicker {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #5374ce;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.auth-card h2 {
+    font: 800 29px Manrope,sans-serif;
+    color: #172544;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #8995aa;
+    margin-bottom: 27px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #3e4b66;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #dfe6f1;
+    border-radius: 10px;
+    background: #fbfcff;
+    color: #263550;
+    outline: none;
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #6484e8;
+    box-shadow: 0 0 0 3px #6484e81c;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.primary-btn {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(100deg,#4169e1,#2aaed5);
+    box-shadow: 0 9px 20px #4169e133;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px #4169e14d;
+}
+
+.switch {
+    text-align: center;
+    color: #8995aa;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.switch a {
+    color: #4169d5;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.message {
+    font-size: 12px;
+    text-align: center;
+    margin-top: 13px;
+    min-height: 16px;
+    font-weight: 600;
+}
+
+.error { color: #d94759; }
+.success { color: #16865a; }
+
+.auth-note {
+    text-align: center;
+    font-size: 11px;
+    color: #a0aabc;
+    margin-top: 22px;
+}
+
+.login-card { max-width: 420px; }
+
+/* DASHBOARD */
+
+#home.active {
+    display: flex;
+}
+
+.sidebar {
+    width: 245px;
+    background: #111e40;
+    color: #dbe5fb;
+    padding: 29px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.side-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #7788ad;
+    font-weight: 700;
+    margin: 18px 13px 10px;
+}
+
+.side-link {
+    border: none;
+    background: transparent;
+    color: #b8c6e2;
+    text-align: left;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 3px 0;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #263b6a;
+    color: white;
+}
+
+.side-icon {
+    font-size: 17px;
+    width: 20px;
+}
+
+.side-bottom {
+    margin-top: auto;
+    border-top: 1px solid #ffffff18;
+    padding-top: 20px;
+}
+
+.logout {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    background: #ffffff0d;
+    color: white;
+    font-weight: 600;
+}
+
+.logout:hover {
+    background: #d94f6740;
+}
+
+.dashboard {
+    flex: 1;
+    min-width: 0;
+    padding: 34px clamp(20px,4vw,55px);
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.dash-top h1 {
+    font: 800 25px Manrope,sans-serif;
+    color: #172544;
+}
+
+.dash-top p {
+    font-size: 13px;
+    color: #8793a8;
+    margin-top: 5px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#d9edff,#b8d8ff);
+    color: #3158ae;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.welcome-banner {
+    padding: 31px 34px;
+    border-radius: 20px;
+    background: linear-gradient(110deg,#1a326b,#3765b9 65%,#2d9fbe);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px #244b9233;
+}
+
+.welcome-banner:after {
+    content: '✦';
+    position: absolute;
+    right: 8%;
+    top: -42px;
+    font-size: 190px;
+    color: #ffffff12;
+}
+
+.welcome-banner .small {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: #b9d5ff;
+    font-weight: 700;
+}
+
+.welcome-banner h2 {
+    font: 800 29px Manrope,sans-serif;
+    margin: 10px 0;
+}
+
+.welcome-banner p {
+    font-size: 13px;
+    color: #dceaff;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+    margin: 22px 0 29px;
+}
+
+.stat-card,
+.info-card {
+    background: white;
+    border: 1px solid #e9eef6;
+    border-radius: 15px;
+    padding: 21px;
+    box-shadow: 0 5px 20px #243b6810;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #edf3ff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.stat-card small {
+    font-size: 11px;
+    color: #8a96aa;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.stat-card strong {
+    font: 800 16px Manrope,sans-serif;
+    color: #243453;
+}
+
+.section-heading {
+    font: 800 18px Manrope,sans-serif;
+    margin-bottom: 15px;
+    color: #1a2949;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+}
+
+.info-card h3 {
+    font: 700 14px Manrope,sans-serif;
+    margin-bottom: 13px;
+    color: #273958;
+}
+
+.info-card p {
+    font-size: 12px;
+    color: #7d8aa1;
+    line-height: 1.8;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #eff2f7;
+    padding: 9px 0;
+    font-size: 12px;
+}
+
+.profile-row:last-child { border: 0; }
+
+.profile-row span:first-child {
+    color: #8793a8;
+}
+
+.profile-row span:last-child {
+    color: #34435f;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e9f7f1;
+    color: #18865d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    color: #9aa5b7;
+    font-size: 11px;
+    padding: 28px 10px 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:900px) {
+    .auth-page { gap: 35px; }
+    .intro h1 { font-size: 42px; }
+    .sidebar { width: 205px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:700px) {
+    .topbar {
+        padding: 0 5%;
+        height: 68px;
+    }
+
+    .brand { font-size: 16px; }
+
+    .nav-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .page { min-height: calc(100vh - 68px); }
+
+    .auth-page {
+        flex-direction: column;
+        padding: 38px 18px;
+        gap: 30px;
+    }
+
+    .intro { text-align: center; }
+    .intro h1 { font-size: 38px; }
+    .intro p { font-size: 14px; }
+
+    .feature-list {
+        text-align: left;
+        max-width: 420px;
+        margin: 24px auto 0;
+    }
+
+    .auth-card { padding: 27px 23px; }
+
+    #home.active {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 10px;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .side-label,
+    .side-bottom { display: none; }
+
+    .side-link {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .dashboard { padding: 24px 16px; }
+
+    .welcome-banner { padding: 25px 22px; }
+    .welcome-banner h2 { font-size: 24px; }
+
+    .dashboard-grid { grid-template-columns: 1fr; }
+
+    .stats { gap: 10px; }
+
+    .stat-card {
+        padding: 14px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .stat-card strong { font-size: 13px; }
+}
+
+@media(max-width:420px) {
+    .feature-list { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .stats { grid-template-columns: 1fr; }
+    .dash-top h1 { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">🎓</div>
+        SRGEC <span>PORTAL</span>
+    </div>
+
+    <div class="nav-actions" id="authNav">
+        <button class="nav-btn active" onclick="showPage('register')">Register</button>
+        <button class="nav-btn" onclick="showPage('login')">Login</button>
+    </div>
+</header>
+
+<!-- REGISTRATION PAGE -->
+
+<section id="register" class="page auth-page active">
+
+    <div class="intro">
+        <div class="eyebrow">Your campus. Your future.</div>
+
+        <h1>Welcome to your <span>digital</span> campus.</h1>
+
+        <p>
+            A smarter and simpler student experience starts here.
+            Create your account to access your personal student space
+            and stay connected with your academic journey.
+        </p>
+
+        <div class="feature-list">
+            <div class="feature"><span class="feature-icon">✦</span> Easy student registration</div>
+            <div class="feature"><span class="feature-icon">⌑</span> Personal dashboard</div>
+            <div class="feature"><span class="feature-icon">▤</span> Academic information</div>
+            <div class="feature"><span class="feature-icon">✓</span> Simple portal access</div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="card-kicker">Get started</div>
+        <h2>Create account</h2>
+        <p class="subtitle">Enter your details to join the student portal.</p>
+
+        <form id="registerForm">
+
+            <div class="field">
+                <label>Full name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>Email address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="two-col">
+
+                <div class="field">
+                    <label>Roll number</label>
+                    <input type="text" id="roll" placeholder="Enter roll no." required>
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <select id="department" required>
+                        <option value="">Select</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>MECH</option>
+                        <option>CIVIL</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" required>
+            </div>
+
+            <div class="field">
+                <label>Confirm password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+            </div>
+
+            <button class="primary-btn" type="submit">
+                Create my account →
+            </button>
+
+            <p id="registerMessage" class="message"></p>
+
+        </form>
+
+        <p class="switch">
+            Already registered?
+            <a onclick="showPage('login')">Sign in</a>
+        </p>
+
+        <p class="auth-note">SRGEC Student Portal · 2026</p>
+
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="page auth-page">
+
+    <div class="intro">
+
+        <div class="eyebrow">Good to see you again</div>
+
+        <h1>Your learning journey, <span>all in one place.</span></h1>
+
+        <p>
+            Sign in to your student account to view your profile,
+            academic details and student dashboard.
+        </p>
+
+        <div class="feature-list">
+            <div class="feature"><span class="feature-icon">⌂</span> Personal dashboard</div>
+            <div class="feature"><span class="feature-icon">♙</span> Student profile</div>
+            <div class="feature"><span class="feature-icon">▤</span> Academic details</div>
+            <div class="feature"><span class="feature-icon">✧</span> Campus updates</div>
+        </div>
+
+    </div>
+
+    <div class="auth-card login-card">
+
+        <div class="card-kicker">Student access</div>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Please enter your registered credentials.</p>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label>Email address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+
+            <button class="primary-btn" type="submit">
+                Sign in to portal →
+            </button>
+
+            <p id="loginMessage" class="message"></p>
+
+        </form>
+
+        <p class="switch">
+            New to the portal?
+            <a onclick="showPage('register')">Create an account</a>
+        </p>
+
+        <p class="auth-note">Your student space is waiting for you.</p>
+
+    </div>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+
+<section id="home" class="page">
+
+    <aside class="sidebar">
+
+        <div class="side-label">Workspace</div>
+
+        <button class="side-link active" onclick="showDashboardSection('overview',this)">
+            <span class="side-icon">⌂</span> Overview
+        </button>
+
+        <button class="side-link" onclick="showDashboardSection('profile',this)">
+            <span class="side-icon">♙</span> My Profile
+        </button>
+
+        <button class="side-link" onclick="showDashboardSection('academic',this)">
+            <span class="side-icon">▤</span> Academics
+        </button>
+
+        <button class="side-link" onclick="showDashboardSection('resources',this)">
+            <span class="side-icon">▣</span> Resources
+        </button>
+
+        <div class="side-bottom">
+            <button class="logout" onclick="logout()">↪ Logout</button>
+        </div>
+
+    </aside>
+
+    <main class="dashboard">
+
+        <div class="dash-top">
+            <div>
+                <h1 id="dashHeading">Student Dashboard</h1>
+                <p>Here's your student space at a glance.</p>
+            </div>
+
+            <div class="avatar" id="avatarInitials">ST</div>
+        </div>
+
+        <div id="overviewPanel">
+
+            <div class="welcome-banner">
+
+                <div class="small">SRGEC · Student Portal</div>
+
+                <h2>
+                    Welcome, <span id="studentName">Student</span>! 👋
+                </h2>
+
+                <p>
+                    Your digital student space is ready.
+                    Keep track of your profile and explore the
+                    information available in your portal.
+                </p>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👤</div>
+                    <div>
+                        <small>Account status</small>
+                        <strong><span class="pill">Active</span></strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div>
+                        <small>Department</small>
+                        <strong id="quickDept">—</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🪪</div>
+                    <div>
+                        <small>Roll number</small>
+                        <strong id="quickRoll">—</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="section-heading">Your student space</h3>
+
+            <div class="dashboard-grid">
+
+                <div class="info-card">
+                    <h3>👤 My Profile</h3>
+
+                    <div class="profile-row">
+                        <span>Full name</span>
+                        <span id="profileName">—</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Email</span>
+                        <span id="profileEmail">—</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎓 Academic details</h3>
+
+                    <div class="profile-row">
+                        <span>Roll number</span>
+                        <span id="profileRoll">—</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Department</span>
+                        <span id="profileDept">—</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📚 Learning resources</h3>
+                    <p>
+                        Explore your learning journey through academic
+                        resources and study materials.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>📢 Announcements</h3>
+                    <p>
+                        Stay informed about academic activities,
+                        college updates and important events.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="detailPanel" style="display:none">
+            <div class="info-card" id="detailContent"></div>
+        </div>
+
+        <footer>
+            © 2026 SRGEC Student Portal · All rights reserved
+        </footer>
+
+    </main>
+</section>
+
+<script>
+
+// GET REGISTERED STUDENTS
+
+function getStudents() {
+    try {
+        return JSON.parse(localStorage.getItem("students")) || [];
+    } catch {
+        return [];
+    }
+}
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    if (pageId === "home" && !localStorage.getItem("loggedIn")) {
+        pageId = "login";
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    const nav = document.getElementById("authNav");
+
+    nav.style.display = pageId === "home" ? "none" : "flex";
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.textContent.toLowerCase() === pageId
+        );
+    });
+}
+
+// DISPLAY MESSAGES
+
+function setMessage(id, text, type) {
+
+    const element = document.getElementById(id);
+
+    element.textContent = text;
+    element.className = "message " + type;
+}
+
+// REGISTRATION FUNCTION
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const roll = document.getElementById("roll").value.trim();
+    const department = document.getElementById("department").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+
+        setMessage(
+            "registerMessage",
+            "Passwords do not match!",
+            "error"
+        );
+
+        return;
+    }
+
+    const students = getStudents();
+
+    const existing = students.find(student =>
+        student.email === email ||
+        student.roll.toLowerCase() === roll.toLowerCase()
+    );
+
+    if (existing) {
+
+        setMessage(
+            "registerMessage",
+            "Email or Roll Number already registered!",
+            "error"
+        );
+
+        return;
+    }
+
+    const student = {
+        name,
+        email,
+        roll,
+        department,
+        password
+    };
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    setMessage(
+        "registerMessage",
+        "Registration Successful! Redirecting to Login...",
+        "success"
+    );
+
+    document.getElementById("registerForm").reset();
+
+    setTimeout(() => {
+
+        document.getElementById("loginEmail").value = email;
+
+        showPage("login");
+
+    }, 1100);
+
+});
+
+// LOGIN FUNCTION
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword").value;
+
+    const students = getStudents();
+
+    const student = students.find(user =>
+        user.email === email &&
+        user.password === password
+    );
+
+    if (!student) {
+
+        setMessage(
+            "loginMessage",
+            "Invalid Email or Password! Please try again.",
+            "error"
+        );
+
+        return;
+    }
+
+    localStorage.setItem("loggedIn", JSON.stringify(student));
+
+    setMessage(
+        "loginMessage",
+        "Login Successful!",
+        "success"
+    );
+
+    setTimeout(() => {
+
+        this.reset();
+
+        loadDashboard(student);
+
+        showPage("home");
+
+    }, 650);
+
+});
+
+// LOAD DASHBOARD
+
+function loadDashboard(student) {
+
+    document.getElementById("studentName").textContent = student.name;
+
+    document.getElementById("profileName").textContent = student.name;
+
+    document.getElementById("profileEmail").textContent = student.email;
+
+    document.getElementById("profileRoll").textContent = student.roll;
+
+    document.getElementById("profileDept").textContent =
+        student.department || "Not provided";
+
+    document.getElementById("quickDept").textContent =
+        student.department || "—";
+
+    document.getElementById("quickRoll").textContent = student.roll;
+
+    document.getElementById("avatarInitials").textContent =
+        student.name.split(/\s+/)
+        .map(x => x[0])
+        .slice(0,2)
+        .join("")
+        .toUpperCase();
+
+    showDashboardSection(
+        "overview",
+        document.querySelector(".side-link")
+    );
+}
+
+// DASHBOARD SIDEBAR NAVIGATION
+
+function showDashboardSection(section, button) {
+
+    document.querySelectorAll(".side-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    const overview = document.getElementById("overviewPanel");
+    const detail = document.getElementById("detailPanel");
+    const heading = document.getElementById("dashHeading");
+
+    if (section === "overview") {
+
+        overview.style.display = "block";
+        detail.style.display = "none";
+
+        heading.textContent = "Student Dashboard";
+
+        return;
+    }
+
+    const student = JSON.parse(
+        localStorage.getItem("loggedIn") || "{}"
+    );
+
+    const content = document.getElementById("detailContent");
+
+    overview.style.display = "none";
+    detail.style.display = "block";
+
+    const panels = {
+
+        profile: [
+            "My Profile",
+            `
+            <h3>👤 Personal Information</h3>
+
+            <div class="profile-row">
+                <span>Full name</span>
+                <span>${escapeHTML(student.name || "")}</span>
+            </div>
+
+            <div class="profile-row">
+                <span>Email address</span>
+                <span>${escapeHTML(student.email || "")}</span>
+            </div>
+
+            <div class="profile-row">
+                <span>Roll number</span>
+                <span>${escapeHTML(student.roll || "")}</span>
+            </div>
+            `
+        ],
+
+        academic: [
+            "Academic Details",
+            `
+            <h3>🎓 Academic Information</h3>
+
+            <div class="profile-row">
+                <span>Roll number</span>
+                <span>${escapeHTML(student.roll || "")}</span>
+            </div>
+
+            <div class="profile-row">
+                <span>Department</span>
+                <span>${escapeHTML(student.department || "Not provided")}</span>
+            </div>
+
+            <p style="margin-top:14px">
+                Additional academic details can be added here.
+            </p>
+            `
+        ],
+
+        resources: [
+            "Learning Resources",
+            `
+            <h3>📚 Learning Resources</h3>
+
+            <p>
+                Study materials, useful links and academic resources
+                can be organized here.
+            </p>
+            `
+        ]
+
+    };
+
+    heading.textContent = panels[section][0];
+
+    content.innerHTML = panels[section][1];
+
+}
+
+// SAFE HTML DISPLAY
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[ch]));
+
+}
+
+// LOGOUT FUNCTION
+
+function logout() {
+
+    localStorage.removeItem("loggedIn");
+
+    document.getElementById("loginForm").reset();
+
+    setMessage("loginMessage", "", "");
+
+    showPage("login");
+}
+
+// CHECK EXISTING LOGIN
+
+const activeStudent = localStorage.getItem("loggedIn");
+
+if (activeStudent) {
+
+    try {
+
+        const student = JSON.parse(activeStudent);
+
+        loadDashboard(student);
+
+        showPage("home");
+
+    } catch {
+
+        localStorage.removeItem("loggedIn");
+
+    }
+}
+
+</script>
+
+</body>
+</html>
