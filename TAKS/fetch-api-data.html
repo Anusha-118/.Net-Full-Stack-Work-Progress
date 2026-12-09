@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Store</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(120deg, #141e46, #354f9b);
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header p {
+            color: #d4defc;
+            font-size: 14px;
+        }
+
+        /* Heading */
+
+        .heading {
+            text-align: center;
+            padding: 35px 15px 20px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            color: #19264f;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        /* Product Grid */
+
+        #productList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 25px 6%;
+        }
+
+        /* Product Card */
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Product Image */
+
+        .image-box {
+            width: 100%;
+            height: 220px;
+            background: #f0f2f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .container:hover .image-box img {
+            transform: scale(1.07);
+        }
+
+        /* Discount */
+
+        .discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ff4d6d;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Text Container */
+
+        .textContainer {
+            padding: 20px;
+        }
+
+        .category {
+            color: #4567c5;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 19px;
+            color: #19264f;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            height: 42px;
+            overflow: hidden;
+        }
+
+        .brand {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* Price */
+
+        .price {
+            font-size: 23px;
+            color: #16865d;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Button */
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #4169e1, #354f9b);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #19264f;
+        }
+
+        /* Loading */
+
+        #loading {
+            text-align: center;
+            font-size: 20px;
+            color: #354f9b;
+            padding: 40px;
+        }
+
+        #error {
+            text-align: center;
+            color: red;
+            padding: 30px;
+        }
+
+        footer {
+            background: #141e46;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            header {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .heading h2 {
+                font-size: 24px;
+            }
+
+            #productList {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>🛍️ Product Store</h1>
+
+        <p>Discover amazing products at great prices!</p>
+
+    </header>
+
+
+    <!-- Page Heading -->
+
+    <div class="heading">
+
+        <h2>Our Products</h2>
+
+        <p>Explore our latest collection</p>
+
+    </div>
+
+
+    <!-- Loading Message -->
+
+    <div id="loading">
+        Loading Products...
+    </div>
+
+
+    <!-- Products Display -->
+
+    <div id="productList"></div>
+
+    <div id="error"></div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 Product Store | All Rights Reserved
+
+    </footer>
+
+
+    <script>
+
+        let productList = document.getElementById("productList");
+
+        let loading = document.getElementById("loading");
+
+        let error = document.getElementById("error");
+
+
+        // Fetch Products API
+
+        fetch("https://dummyjson.com/products")
+
+            .then((response) => {
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch products");
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                loading.style.display = "none";
+
+                data.products.map((product) => {
+
+                    // Main Container
+
+                    let container = document.createElement("div");
+
+                    container.className = "container";
+
+
+                    // Discount Badge
+
+                    let discount = document.createElement("span");
+
+                    discount.className = "discount";
+
+                    discount.textContent =
+                        Math.round(product.discountPercentage) + "% OFF";
+
+
+                    // Image Container
+
+                    let imageBox = document.createElement("div");
+
+                    imageBox.className = "image-box";
+
+
+                    // Product Image
+
+                    let image = document.createElement("img");
+
+                    image.src = product.thumbnail;
+
+                    image.alt = product.title;
+
+                    image.loading = "lazy";
+
+
+                    // Text Container
+
+                    let textContainer = document.createElement("div");
+
+                    textContainer.className = "textContainer";
+
+
+                    // Product Title
+
+                    let title = document.createElement("h2");
+
+                    title.className = "title";
+
+                    title.textContent = product.title;
+
+
+                    // Description
+
+                    let description = document.createElement("p");
+
+                    description.className = "description";
+
+                    description.textContent = product.description;
+
+
+                    // Category
+
+                    let category = document.createElement("p");
+
+                    category.className = "category";
+
+                    category.textContent = product.category;
+
+
+                    // Brand
+
+                    let brand = document.createElement("p");
+
+                    brand.className = "brand";
+
+                    brand.textContent =
+                        "Brand: " + (product.brand || "Not Available");
+
+
+                    // Price
+
+                    let price = document.createElement("h3");
+
+                    price.className = "price";
+
+                    price.textContent = "$" + product.price;
+
+
+                    // Button
+
+                    let button = document.createElement("button");
+
+                    button.className = "btn";
+
+                    button.textContent = "View Product";
+
+
+                    button.addEventListener("click", () => {
+
+                        alert(
+                            "Product: " + product.title +
+                            "\nPrice: $" + product.price +
+                            "\nCategory: " + product.category
+                        );
+
+                    });
+
+
+                    // Append Elements
+
+                    imageBox.appendChild(image);
+
+                    container.appendChild(discount);
+
+                    container.appendChild(imageBox);
+
+                    container.appendChild(textContainer);
+
+                    textContainer.appendChild(category);
+
+                    textContainer.appendChild(title);
+
+                    textContainer.appendChild(description);
+
+                    textContainer.appendChild(brand);
+
+                    textContainer.appendChild(price);
+
+                    textContainer.appendChild(button);
+
+
+                    // Display Product
+
+                    productList.appendChild(container);
+
+                });
+
+            })
+
+            .catch((err) => {
+
+                loading.style.display = "none";
+
+                error.textContent =
+                    "Something went wrong! " + err.message;
+
+                console.log(err);
+
+            });
+
+    </script>
+
+</body>
+
+</html>
