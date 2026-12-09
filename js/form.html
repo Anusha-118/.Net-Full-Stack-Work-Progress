@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="">
+        <fieldset>
+            <label for="">Username :</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <br><br>
+
+            <label for="">Password :</label>
+            <input type="text" id="password" placeholder="Enter password">
+            <br><br>
+            <label for="">Role</label>
+            <input type="radio" name="role" value="User"> User
+            <input type="radio" name="role" value="Vendor"> Vender
+            <input type="radio" name="role" value="Admin"> Admin
+            <input type="radio" name="role" value="Super Admin"> Super Admin
+            <br><br>
+            <button type="submit" onclick="getFormData(event)">Login</button>
+            <button type="reset">Cancel</button>
+
+            <script>
+                let uname = document.getElementById("username");
+                let psw = document.getElementById("password");
+                let roles = document.getElementsByName("role")
+
+
+                function getFormData(e) {
+                    e.preventDefault()
+                    console.log("Username :", uname.value);
+                    console.log("Password :", psw.value);
+                    localStorage.setItem("Username", uname.value)
+                    localStorage.setItem("password", psw.value)
+
+                    roles.forEach((input) => {
+                        if (input.checked) {
+                            console.log(input.value);
+
+                        }
+                    })
+
+                }
+            </script>
+        </fieldset>
+    </form>
+</body>
+
+</html>

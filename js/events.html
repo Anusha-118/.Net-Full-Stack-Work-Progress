@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div {
+            height: 100px;
+            width: 100px;
+            background-color: red;
+        }
+        ol{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <button>Click Here</button>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo id culpa modi cum aliquam hic doloremque
+        dignissimos nulla, impedit non alias voluptatibus error, sed dolorum iure enim? Vitae, nisi voluptate!</p>
+
+
+    <div>
+
+    </div>
+
+    <ol>
+        <li>List items</li>
+        <li>List items</li>
+        <li>List items</li>
+        <li>List items</li>
+        <li>List items</li>
+        <li>List items</li>
+    </ol>
+
+    <script>
+        let btn = document.querySelector("button")
+        let para = document.querySelector("p")
+        let container = document.querySelector("div")
+        let orderedList = document.querySelector("ol")
+        console.log(btn);
+
+
+
+        btn.onclick = function () {
+            para.style.display = "none"
+        };
+
+        container.onmouseenter = () => {
+            container.style.backgroundColor = "green";
+            orderedList.style.display="block"
+        }
+        container.onmouseleave = () => {
+            // container.style.display = "none"
+            orderedList.style.display="none"
+
+        }
+    </script>
+</body>
+
+</html>
