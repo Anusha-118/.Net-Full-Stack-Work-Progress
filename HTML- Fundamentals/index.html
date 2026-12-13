@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programming Languages Search</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            color: #6c45c5;
+        }
+
+        input {
+            width: 85%;
+            padding: 14px;
+            margin: 20px 0;
+            border: 2px solid #9878e8;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #languageList {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .language {
+            background: #eee8ff;
+            padding: 15px;
+            border-radius: 8px;
+            color: #5432a0;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .language:hover {
+            background: #6c45c5;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        #message {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💻 Programming Languages</h1>
+
+    <p>Search your favourite programming language</p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search languages..."
+        onkeyup="searchLanguage()"
+    >
+
+    <div id="languageList"></div>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    // Programming Languages List
+
+    let languages = [
+        "Java",
+        "Python",
+        "JavaScript",
+        "C",
+        "C++",
+        "C#",
+        "PHP",
+        "Ruby",
+        "Swift",
+        "Kotlin",
+        "Go",
+        "TypeScript",
+        "Rust",
+        "R",
+        "Dart",
+        "SQL",
+        "HTML",
+        "CSS"
+    ];
+
+    // Display all languages initially
+
+    function displayLanguages(list) {
+
+        let output = "";
+
+        list.forEach(function(language) {
+
+            output += `
+                <div class="language">
+                    ${language}
+                </div>
+            `;
+
+        });
+
+        document.getElementById("languageList").innerHTML = output;
+
+        document.getElementById("message").innerText =
+            list.length === 0 ? "No language found!" : "";
+
+    }
+
+    // Search functionality
+
+    function searchLanguage() {
+
+        let input = document
+            .getElementById("search")
+            .value.toLowerCase();
+
+        let filteredLanguages = languages.filter(function(language) {
+
+            return language.toLowerCase().includes(input);
+
+        });
+
+        displayLanguages(filteredLanguages);
+
+    }
+
+    // Initial display
+
+    displayLanguages(languages);
+
+</script>
+
+</body>
+</html>
