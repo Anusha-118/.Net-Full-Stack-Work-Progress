@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2f5fa;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #555;
+            margin: 10px 0;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: #153e75;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* 4. Class Selector */
+        .course-box {
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, p {
+            line-height: 1.6;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            font-size: 15px;
+        }
+
+        /* 7. Child Selector */
+        .course-box > p {
+            color: #2563eb;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 0.3px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #3498db;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        /* Hover */
+        button:hover {
+            background-color: #153e75;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Focus */
+        input:focus {
+            outline: 2px solid #3498db;
+            background-color: #eef7ff;
+        }
+
+        /* First Child */
+        li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Last Child */
+        li:last-child {
+            color: red;
+        }
+
+        /* Nth Child */
+        li:nth-child(2) {
+            background-color: #e0eaff;
+        }
+
+        /* 12. Pseudo-elements */
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 30px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            color: #153e75;
+            font-weight: bold;
+        }
+
+        /* Before */
+        .course-title::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* After */
+        .course-title::after {
+            content: " ✓";
+            color: green;
+        }
+
+        /* Additional Styling */
+
+        h2 {
+            color: #153e75;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            padding: 8px;
+        }
+
+        .registration-form input {
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Course Heading -->
+    <h1 id="main-heading">Course Information</h1>
+
+    <!-- Course Description -->
+    <div class="course-box">
+
+        <h2>About Our Courses</h2>
+
+        <p>
+            We provide professional training courses
+            to improve technical and practical skills.
+        </p>
+
+        <p class="description">
+            Our courses help students develop programming
+            knowledge and prepare for future careers.
+        </p>
+
+    </div>
+
+    <!-- Course List -->
+    <div class="course-box">
+
+        <h2>Available Courses</h2>
+
+        <ul>
+            <li class="course-title">Java Programming</li>
+            <li>Web Development</li>
+            <li>Python Programming</li>
+            <li>Database Management</li>
+            <li>Software Testing</li>
+        </ul>
+
+    </div>
+
+    <!-- Student Details -->
+    <div class="course-box">
+
+        <h2>Student Details</h2>
+
+        <p><b>Name:</b> Anusha Pallem</p>
+        <p><b>College:</b> Gudlavalleru Engineering College</p>
+        <p><b>Department:</b> Information Technology</p>
+        <p><b>Batch:</b> 2027</p>
+
+    </div>
+
+    <!-- Registration Form -->
+    <div class="course-box registration-form">
+
+        <h2>Course Registration</h2>
+
+        <form>
+
+            <label>Student Name:</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email Address:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Phone Number:</label>
+            <input type="tel" placeholder="Enter your phone number">
+
+            <label>Select Course:</label>
+            <select>
+                <option>Java Programming</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>Database Management</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+    </div>
+
+    <!-- Course Links -->
+    <div class="course-box">
+
+        <h2>Useful Links</h2>
+
+        <p>
+            Visit
+            <a href="https://www.w3schools.com/css/">
+                CSS Tutorials
+            </a>
+            to learn more about CSS.
+        </p>
+
+        <p>
+            Visit
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">
+                MDN CSS Documentation
+            </a>
+            for reference.
+        </p>
+ 
+    </div>
+
+    <footer>
+        <p>© 2026 Course Information Page | Designed by Anusha</p>
+    </footer>
+
+</body>
+</html>
