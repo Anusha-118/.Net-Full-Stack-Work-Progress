@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Dashboard</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./CSS/style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>User Management</h1>
+                <p>Manage and monitor your users</p>
+            </div>
+
+            <button id="refreshBtn" class="refresh-btn">
+                ↻ Refresh
+            </button>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Male Users</h3>
+                <p id="maleCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Female Users</h3>
+                <p id="femaleCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p id="departmentCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by first or last name..."
+            >
+
+            <select id="genderFilter">
+                <option value="all">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <select id="ageFilter">
+                <option value="all">All Ages</option>
+                <option value="above">Above 30</option>
+                <option value="below">Below 30</option>
+            </select>
+
+            <select id="departmentFilter">
+                <option value="all">All Departments</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="default">Sort By</option>
+                <option value="firstAsc">First Name (A-Z)</option>
+                <option value="firstDesc">First Name (Z-A)</option>
+                <option value="ageAsc">Age (Ascending)</option>
+                <option value="ageDesc">Age (Descending)</option>
+            </select>
+
+        </section>
+
+        <!-- Loading and Error Messages -->
+        <p id="loadingMessage" class="loading">
+            Loading users...
+        </p>
+
+        <p id="errorMessage" class="error"></p>
+
+        <!-- Users Container -->
+        <main>
+            <div id="usersContainer" class="users-container"></div>
+        </main>
+
+        <!-- No Results -->
+        <p id="noResults" class="no-results" hidden>
+            No users found!
+        </p>
+
+        <!-- Pagination -->
+        <section class="pagination">
+
+            <button id="prevBtn" disabled>
+                ← Previous
+            </button>
+
+            <span id="currentPage">Page 1</span>
+
+            <button id="nextBtn">
+                Next →
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- User Details Modal -->
+    <div id="detailsModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-btn">
+                &times;
+            </button>
+
+            <h2>User Details</h2>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
