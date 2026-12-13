@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to open your dashboard.</p>
+    <div id="messageBox" aria-live="polite"></div>
+
+    <form id="loginForm" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password">
+      <small id="capsWarning"></small>
+
+      <button type="submit" id="loginBtn">Log in</button>
+      <!-- EVENT APPROACH 1 (attribute way) -->
+      <button type="button" class="secondary" onclick="resetLoginForm()">Clear fields</button>
+    </form>
+    <p class="switch">New here? <a href="register.html">Create an account</a></p>
+  </main>
+  <script src="js/login.js"></script>
+</body>
+</html>

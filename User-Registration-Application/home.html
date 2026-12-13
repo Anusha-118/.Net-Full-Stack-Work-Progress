@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Hidden until home.js confirms there is a login session -->
+  <main class="dashboard" id="dashboard" style="visibility: hidden;">
+
+    <!-- EVENT APPROACH 1 (attribute way): inline mouse events -->
+    <h1 id="welcome"
+        onmouseover="highlightWelcome(true)"
+        onmouseout="highlightWelcome(false)">
+      Welcome
+    </h1>
+
+    <p class="subtitle">These are your account details.</p>
+
+    <div id="userDetails"></div>
+
+    <p id="tip"></p>
+
+    <button type="button" id="logoutBtn">Log out</button>
+
+  </main>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
