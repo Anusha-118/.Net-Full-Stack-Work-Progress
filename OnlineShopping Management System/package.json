@@ -1,0 +1,11 @@
+{
+  "name": "online-shopping",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/main.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
