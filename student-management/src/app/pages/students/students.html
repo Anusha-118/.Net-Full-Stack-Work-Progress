@@ -1,0 +1,30 @@
+
+
+<section class="students-section">
+
+  <div class="students-heading">
+    <span class="tag">OUR COMMUNITY</span>
+    <h1>Meet Our Students</h1>
+    <p>Explore student profiles from different departments.</p>
+  </div>
+
+  <div class="filter-buttons">
+    <a routerLink="/students">All Students</a>
+    <a [routerLink]="['/students']" [queryParams]="{ department: 'CSE' }">CSE</a>
+    <a [routerLink]="['/students']" [queryParams]="{ department: 'ECE' }">ECE</a>
+    <a [routerLink]="['/students']" [queryParams]="{ department: 'IT' }">IT</a>
+  </div>
+
+  <h2>{{ selectedDepartment === 'All' ? 'All Students' : selectedDepartment + ' Students' }}</h2>
+
+  <div class="student-grid">
+    @for (student of filteredStudents; track student.id) {
+      <app-student-card [student]="student"></app-student-card>
+    }
+  </div>
+
+  @if (filteredStudents.length === 0) {
+    <p class="no-students">No students found.</p>
+  }
+
+</section>
