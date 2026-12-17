@@ -1,0 +1,124 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #101b35, #243b65);
+  font-family: Arial, sans-serif;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.brand-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8efff;
+  color: #3159bb;
+  font-size: 30px;
+  border-radius: 16px;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #172b4d;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #8491a5;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #344563;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2ed;
+  border-radius: 9px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  border-color: #3159bb;
+  box-shadow: 0 0 0 3px rgba(49, 89, 187, 0.12);
+}
+
+.error-message {
+  color: #dc3545;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #3159bb;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #203f91;
+  transform: translateY(-2px);
+}
+
+.demo-credentials {
+  margin-top: 25px;
+  padding: 15px;
+  background: #f4f7fc;
+  border-radius: 10px;
+}
+
+.demo-credentials h6 {
+  color: #263b61;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.demo-credentials p {
+  color: #63718a;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.copyright {
+  text-align: center;
+  margin: 25px 0 0;
+  color: #a0a9b8;
+  font-size: 12px;
+}

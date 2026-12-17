@@ -1,0 +1,66 @@
+
+.unauthorized-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #101b35, #243b65);
+  font-family: Arial, sans-serif;
+}
+
+.unauthorized-card {
+  max-width: 480px;
+  width: 100%;
+  background: white;
+  padding: 45px 35px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.error-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 38px;
+  border-radius: 50%;
+}
+
+.unauthorized-card h1 {
+  color: #172554;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.unauthorized-card h3 {
+  color: #dc2626;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.unauthorized-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.home-btn {
+  display: inline-block;
+  background: #3159bb;
+  color: white;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.home-btn:hover {
+  background: #203f91;
+}

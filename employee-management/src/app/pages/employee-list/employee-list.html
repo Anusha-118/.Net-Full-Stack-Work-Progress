@@ -1,0 +1,125 @@
+
+<div class="employee-list-page">
+
+  <aside class="list-sidebar">
+    <div class="sidebar-brand">
+      <i class="bi bi-people-fill"></i>
+      <span>EMS Portal</span>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a routerLink="/admin/dashboard" class="menu-item">
+      <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a routerLink="/admin/employees" class="menu-item active">
+      <i class="bi bi-people"></i> Employees
+    </a>
+
+    <button class="menu-item" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </button>
+  </aside>
+
+  <main class="list-main">
+
+    <header class="list-topbar">
+      <div>
+        <h4>Employee Management</h4>
+        <p>Manage all employees in your organization</p>
+      </div>
+
+      <i class="bi bi-person-circle profile-icon"></i>
+    </header>
+
+    <section class="list-welcome">
+      <div>
+        <h2>Employee Directory</h2>
+        <p>View and manage employee information.</p>
+      </div>
+
+      <button class="add-btn" (click)="addEmployee()">
+        <i class="bi bi-plus-lg"></i> Add Employee
+      </button>
+    </section>
+
+    <section class="list-card">
+
+      <div class="list-card-header">
+        <h3>All Employees</h3>
+        <span>{{ employees.length }} Employees</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table employee-table">
+
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Position</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let employee of employees">
+
+              <td>#{{ employee.id }}</td>
+
+              <td>
+                <div class="employee-name">
+                  <span class="avatar">
+                    {{ employee.name.charAt(0) }}
+                  </span>
+                  {{ employee.name }}
+                </div>
+              </td>
+
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.department }}</td>
+              <td>{{ employee.position }}</td>
+
+              <td>
+                <span
+                  class="status"
+                  [class.active]="employee.status === 'Active'"
+                  [class.leave]="employee.status === 'On Leave'">
+                  {{ employee.status }}
+                </span>
+              </td>
+
+              <td>
+                <button class="edit-action"
+                  (click)="editEmployee(employee)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button class="delete-action"
+                  (click)="deleteEmployee(employee.id)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="employees.length === 0">
+              <td colspan="7" class="text-center py-4">
+                No employees found.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+</div>

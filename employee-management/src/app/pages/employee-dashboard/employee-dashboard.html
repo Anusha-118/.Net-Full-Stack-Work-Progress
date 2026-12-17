@@ -1,0 +1,168 @@
+
+<div class="employee-dashboard">
+
+  <aside class="employee-sidebar">
+
+    <div class="sidebar-brand">
+      <i class="bi bi-people-fill"></i>
+      <span>EMS Portal</span>
+    </div>
+
+    <p class="menu-title">WORKSPACE</p>
+
+    <a routerLink="/employee/dashboard" class="menu-item active">
+      <i class="bi bi-grid"></i>
+      Dashboard
+    </a>
+
+    <button class="menu-item logout-menu" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      Logout
+    </button>
+
+  </aside>
+
+  <main class="employee-main">
+
+    <header class="employee-topbar">
+      <div>
+        <h4>Employee Dashboard</h4>
+        <p>Your personal workspace</p>
+      </div>
+
+      <div class="profile-icon">
+        <i class="bi bi-person-circle"></i>
+        <span>{{ employeeName }}</span>
+      </div>
+    </header>
+
+    <section class="employee-welcome">
+      <div>
+        <span class="welcome-label">EMPLOYEE PORTAL</span>
+        <h2>Hello, {{ employeeName }}!</h2>
+        <p>Welcome back! Here's an overview of your work and tasks.</p>
+      </div>
+
+      <i class="bi bi-person-workspace welcome-illustration"></i>
+    </section>
+
+    <section class="profile-card">
+
+      <div class="profile-heading">
+        <div class="profile-avatar">
+          {{ employeeName.charAt(0) }}
+        </div>
+
+        <div>
+          <h3>{{ employeeName }}</h3>
+          <p>{{ employeeRole }}</p>
+        </div>
+
+        <span class="employee-badge">EMPLOYEE</span>
+      </div>
+
+      <div class="profile-details">
+        <div>
+          <i class="bi bi-envelope"></i>
+          <span>{{ employeeEmail }}</span>
+        </div>
+
+        <div>
+          <i class="bi bi-building"></i>
+          <span>{{ department }}</span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="task-stats">
+
+      <div class="task-stat-card">
+        <div class="task-stat-icon blue-icon">
+          <i class="bi bi-list-task"></i>
+        </div>
+        <p>Total Tasks</p>
+        <h3>{{ tasks.length }}</h3>
+      </div>
+
+      <div class="task-stat-card">
+        <div class="task-stat-icon green-icon">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <p>Completed</p>
+        <h3>{{ completedTasks }}</h3>
+      </div>
+
+      <div class="task-stat-card">
+        <div class="task-stat-icon orange-icon">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+        <p>Pending</p>
+        <h3>{{ pendingTasks }}</h3>
+      </div>
+
+      <div class="task-stat-card">
+        <div class="task-stat-icon purple-icon">
+          <i class="bi bi-arrow-repeat"></i>
+        </div>
+        <p>In Progress</p>
+        <h3>{{ inProgressTasks }}</h3>
+      </div>
+
+    </section>
+
+    <section class="tasks-section">
+
+      <div class="tasks-heading">
+        <div>
+          <h3>My Assigned Tasks</h3>
+          <p>Track your assigned work and progress.</p>
+        </div>
+      </div>
+
+      <div class="task-list">
+
+        <div class="task-item" *ngFor="let task of tasks">
+
+          <div class="task-icon">
+            <i class="bi bi-clipboard-check"></i>
+          </div>
+
+          <div class="task-info">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <small>
+              <i class="bi bi-calendar3"></i>
+              Due: {{ task.dueDate }}
+            </small>
+          </div>
+
+          <div [ngSwitch]="task.status">
+
+            <span *ngSwitchCase="'Pending'" class="task-status pending">
+              <i class="bi bi-clock"></i> Pending
+            </span>
+
+            <span *ngSwitchCase="'In Progress'" class="task-status progress">
+              <i class="bi bi-arrow-repeat"></i> In Progress
+            </span>
+
+            <span *ngSwitchCase="'Completed'" class="task-status completed">
+              <i class="bi bi-check-circle"></i> Completed
+            </span>
+
+            <span *ngSwitchDefault class="task-status pending">
+              Unknown
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

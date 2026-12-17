@@ -1,0 +1,45 @@
+
+.custom-header {
+  background: #172554;
+  padding: 14px 25px;
+}
+
+.custom-header .navbar-brand {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.custom-header .navbar-brand i {
+  color: #60a5fa;
+  margin-right: 10px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.welcome-user {
+  color: white;
+  font-size: 14px;
+}
+
+.welcome-user i {
+  margin-right: 7px;
+  font-size: 18px;
+}
+
+.header-logout {
+  background: #3159bb;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.header-logout:hover {
+  background: #203f91;
+}
