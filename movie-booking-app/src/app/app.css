@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  min-height: 75vh;
+  background-color: #f8f9fa;
+}
+
+app-header,
+app-footer,
+app-movies {
+  display: block;
+}

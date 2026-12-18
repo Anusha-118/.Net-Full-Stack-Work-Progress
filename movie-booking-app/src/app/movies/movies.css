@@ -1,0 +1,26 @@
+.container {
+  min-height: 600px;
+}
+
+h1 {
+  color: #212529;
+}
+
+.form-select {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-select:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+}
+
+.alert {
+  border-radius: 12px;
+}
+
+.badge {
+  padding: 10px 15px;
+}

@@ -1,0 +1,72 @@
+<div class="container py-5" id="movies">
+
+  <!-- Page Heading -->
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">
+      <span class="text-danger">Movie</span> Booking
+    </h1>
+    <p class="text-muted fs-5">
+      Book your favourite movie tickets online!
+    </p>
+  </div>
+
+  <!-- Filters -->
+  <div class="row mb-4 g-3">
+
+    <div class="col-md-6">
+      <label class="form-label fw-bold">Filter by Language</label>
+      <select class="form-select"
+              [(ngModel)]="selectedLanguage">
+        <option *ngFor="let language of languages"
+                [value]="language">
+          {{ language }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label fw-bold">Filter by Status</label>
+      <select class="form-select"
+              [(ngModel)]="selectedStatus">
+        <option value="All">All Movies</option>
+        <option value="Now Showing">Now Showing</option>
+        <option value="Coming Soon">Coming Soon</option>
+        <option value="Housefull">Housefull</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Movie Count -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">Available Movies</h3>
+    <span class="badge bg-dark fs-6">
+      {{ filteredMovies.length }} Movies
+    </span>
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row g-4" *ngIf="filteredMovies.length > 0">
+
+    <div class="col-sm-6 col-lg-3"
+         *ngFor="let movie of filteredMovies">
+
+      <app-movie-card
+        [movie]="movie"
+        (book)="bookTicket($event)">
+      </app-movie-card>
+
+    </div>
+
+  </div>
+
+  <!-- No Movies Found -->
+  <div class="alert alert-warning text-center py-5"
+       *ngIf="filteredMovies.length === 0">
+    <h4>No Movies Found!</h4>
+    <p class="mb-0">
+      Please select another language or status.
+    </p>
+  </div>
+
+</div>
