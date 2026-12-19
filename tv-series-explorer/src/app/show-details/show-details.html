@@ -1,0 +1,70 @@
+
+<div class="container py-5" *ngIf="loading">
+  <div class="text-center text-light">
+    <div class="spinner-border text-warning"></div>
+    <p class="mt-3">Loading show details...</p>
+  </div>
+</div>
+
+<div class="container py-5" *ngIf="errorMessage">
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+</div>
+
+<div class="container py-5" *ngIf="show">
+  <button class="btn btn-outline-warning mb-4" routerLink="/shows">
+    ← Back to Shows
+  </button>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <img
+        [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x550?text=No+Image'"
+        [alt]="show.name"
+        class="img-fluid rounded shadow show-poster"
+      />
+    </div>
+
+    <div class="col-md-8 text-light">
+      <h1 class="text-warning">{{ show.name }}</h1>
+
+      <p class="text-secondary">
+        {{ show.genres | genreFormat }}
+      </p>
+
+      <div class="mb-3">
+        <span class="badge bg-success me-2">
+          {{ show.status | showStatus }}
+        </span>
+        <span class="badge bg-warning text-dark">
+          {{ show.rating?.average ?? 'Not Rated' }}
+          / 10
+        </span>
+      </div>
+
+      <p><strong>Language:</strong> {{ show.language || 'Not Available' }}</p>
+
+      <p><strong>Runtime:</strong> {{ show.runtime | runtimeFormat }}</p>
+
+      <p><strong>Premiered:</strong> {{ show.premiered || 'Not Available' }}</p>
+
+      <p>
+        <strong>Official Website:</strong>
+        <a *ngIf="show.officialSite" [href]="show.officialSite" target="_blank">
+          Visit Website
+        </a>
+        <span *ngIf="!show.officialSite">Not Available</span>
+      </p>
+
+      <h4 class="text-warning mt-4">About This Show</h4>
+
+      <p [innerHTML]="show.summary || 'No description available.'"></p>
+
+      <button
+        class="btn btn-warning mt-3"
+        [routerLink]="['/shows', show.id, 'episodes']"
+      >
+        View Episodes →
+      </button>
+    </div>
+  </div>
+</div>

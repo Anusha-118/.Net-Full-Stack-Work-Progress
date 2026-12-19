@@ -1,0 +1,14 @@
+
+export interface Episode {
+  id: number;
+  name: string;
+  season: number;
+  number: number;
+  runtime: number | null;
+  airdate: string | null;
+  image: {
+    medium: string;
+    original: string;
+  } | null;
+  summary: string | null;
+}

@@ -1,0 +1,27 @@
+
+.show-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.show-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.show-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #eeeeee;
+}
+
+.card-title {
+  color: #202b3c;
+}
+
+.card-body {
+  padding: 20px;
+}

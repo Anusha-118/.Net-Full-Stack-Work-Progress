@@ -1,0 +1,20 @@
+
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'genreFormat',
+  standalone: false
+})
+export class GenreFormatPipe implements PipeTransform {
+
+  transform(genres: string[] | null): string {
+
+    if (!genres || genres.length === 0) {
+      return 'Not Available';
+    }
+
+    return genres.join(' | ');
+
+  }
+
+}
