@@ -1,0 +1,118 @@
+
+<div class="container py-5">
+
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">Job Applications</h2>
+    <p class="text-muted">View and manage submitted applications</p>
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="card shadow-sm p-4 mb-4">
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Search Applicant</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by name"
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Filter by Job Role</label>
+        <select class="form-select" [(ngModel)]="selectedRole">
+          <option value="">All Job Roles</option>
+          <option>Frontend Developer</option>
+          <option>Backend Developer</option>
+          <option>Full Stack Developer</option>
+          <option>Software Tester</option>
+          <option>Data Analyst</option>
+          <option>UI/UX Designer</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Cards -->
+  <div class="row g-4" *ngIf="filteredApplications.length > 0">
+
+    <div class="col-lg-6" *ngFor="let application of filteredApplications">
+
+      <div class="card shadow-sm h-100">
+
+        <div class="card-body p-4">
+
+          <h4 class="fw-bold text-primary">
+            {{ application.personalInformation.fullName }}
+          </h4>
+
+          <p class="text-muted mb-2">
+            {{ application.personalInformation.email }}
+          </p>
+
+          <hr>
+
+          <p>
+            <strong>Qualification:</strong>
+            {{ application.educationalInformation.qualification }}
+          </p>
+
+          <p>
+            <strong>Job Role:</strong>
+            {{ application.professionalInformation.jobRole }}
+          </p>
+
+          <p>
+            <strong>Experience:</strong>
+            {{ application.professionalInformation.experienceType }}
+          </p>
+
+          <p>
+            <strong>Expected Salary:</strong>
+            {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol' }}
+          </p>
+
+          <p>
+            <strong>Skills:</strong>
+            <span *ngFor="let skill of application.skills; let last = last">
+              {{ skill.name }}<span *ngIf="!last">, </span>
+            </span>
+            <span *ngIf="application.skills.length === 0">Not provided</span>
+          </p>
+
+          <div class="d-flex gap-2 mt-4">
+
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/applications', application.id]">
+              View Details
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="deleteApplication(application.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Empty Message -->
+  <div
+    class="alert alert-info text-center py-4"
+    *ngIf="filteredApplications.length === 0">
+
+    <h5>No Applications Found</h5>
+    <p class="mb-0">There are no applications matching your search.</p>
+
+  </div>
+
+</div>

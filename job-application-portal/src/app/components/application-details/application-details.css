@@ -1,0 +1,35 @@
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 15px 20px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-body p {
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.card-body strong {
+  color: #222;
+}
+
+.badge {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.border {
+  border-color: #dee2e6 !important;
+}

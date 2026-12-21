@@ -1,0 +1,39 @@
+.hero-section {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  padding: 100px 20px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-section h1 {
+  color: #0d47a1;
+}
+
+.hero-section p {
+  color: #444;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-section .btn {
+  padding: 12px 35px;
+  border-radius: 30px;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h4 {
+  color: #0d47a1;
+  margin-bottom: 15px;
+}
